@@ -1,26 +1,229 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-void: #050507;
+  --bg-elevated: #0b0d11;
+  --bg-panel: #0d1016;
+  --ink-primary: #f2f2f0;
+  --ink-secondary: #c9ccd2;
+  --ink-muted: #8a8f98;
+  --accent: #00e5ff;
+  --accent-soft: rgba(0, 229, 255, 0.14);
+  --accent-border: rgba(0, 229, 255, 0.36);
+  --rule: rgba(242, 242, 240, 0.1);
+  --rule-strong: rgba(242, 242, 240, 0.22);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--bg-void);
+  --color-elevated: var(--bg-elevated);
+  --color-panel: var(--bg-panel);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom selection */
+::selection {
+  background-color: rgba(0, 229, 255, 0.22);
+  color: #f2f2f0;
+}
+
+/* High-contrast accessible focus rings */
+:where(a:any-link, button, input, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip link utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Ultra-subtle film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Atmospheric radial cyan glow */
+.cyan-aura {
+  background: radial-gradient(
+    ellipse 60% 48% at 50% 44%,
+    rgba(0, 229, 255, 0.11) 0%,
+    rgba(0, 229, 255, 0.035) 38%,
+    rgba(5, 5, 7, 0) 72%
+  );
+}
+
+/* Thin structural hairline utilities */
+.hairline-t {
+  border-top: 1px solid var(--rule);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+.hairline-all {
+  border: 1px solid var(--rule);
+}
+
+/* Native modal <dialog> scroll containment & smooth top-layer entry */
+dialog.app-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  box-shadow:
+    0 32px 100px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 229, 255, 0.08),
+    0 0 80px rgba(0, 229, 255, 0.06);
+}
+
+dialog.app-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.app-dialog::backdrop {
+  background-color: rgba(3, 4, 6, 0.76);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.app-dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.26s allow-discrete,
+      overlay 0.26s allow-discrete;
+  }
+
+  dialog.app-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.app-dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+
+  dialog.app-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.22s ease-out,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  dialog.app-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.app-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Pulse indicator animation (opt-in motion only) */
+@keyframes subtle-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.status-dot-live {
+  background-color: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot-live {
+    animation: subtle-pulse 2.8s ease-in-out infinite;
+  }
+}
+
+/* Hide default cursor only when custom cursor is active on fine desktop pointers */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
