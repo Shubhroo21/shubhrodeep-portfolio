@@ -100,8 +100,8 @@ export const portfolio: PortfolioData = {
     {
       id: "zexor",
       name: "Zexor",
-      problem: "Privacy-first messaging built to keep everyday conversations protected and distraction-free.",
-      built: "Built a clean text chatting app centered around private, straightforward communication.",
+      problem: "A private messaging app enabling secure, real-time communication between users.",
+      built: "Developed a private messaging application featuring an intuitive interface, efficient message handling, and privacy-focused functionality.",
       tech: [],
       github: "https://github.com/Shubhroo21/zexor",
     },
